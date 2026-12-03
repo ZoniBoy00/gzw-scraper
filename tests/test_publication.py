@@ -100,11 +100,16 @@ def test_full_scrape_builds_inventory_after_guarded_saves(tmp_path, monkeypatch)
     assert {row["vendor"] for row in inventory} == {"Gunny"}
 
 
-@pytest.mark.parametrize("old_name,new_name,old_id", [("Hyperborea Cigarettes", "Noir Mist Cigarettes", "hyperborea-cigarettes"), ("LSHZ 1+ (Black)", "LShZ 1+", "lshz-1+-black"), ("9x19mm Xtreme Penetrator P+", "9x19mm Xtreme Penetrator +P", "9x19mm-xtreme-penetrator-p+"), ("Sewing Set", "Sewing Kit", "sewing-set"), ("VZ. 58", "Sa vz. 58", "vz.-58"), ("5.56x45mm M193", "5.56x45mm FMJ (M193)", "5.56x45mm-m193")])
+@pytest.mark.parametrize("old_name,new_name,old_id", [("Hyperborea Cigarettes", "Noir Mist Cigarettes", "hyperborea-cigarettes"), ("LSHZ 1+ (Black)", "LShZ 1+", "lshz-1+-black"), ("9x19mm Xtreme Penetrator P+", "9x19mm Xtreme Penetrator +P", "9x19mm-xtreme-penetrator-p+"), ("Sewing Set", "Sewing Kit", "sewing-set"), ("VZ. 58", "Sa vz. 58", "vz.-58"), ("5.56x45mm M193", "5.56x45mm FMJ (M193)", "5.56x45mm-m193"), ("Tactical Muzzle Break", "Tactical Muzzle Brake", "tactical-muzzle-break"), ("M700 MODX Handguard", "M700 MOD*X Handguard", "m700-modx-handguard"), ("AK Handguard Romanian Dong", 'AK Handguard "Romanian Dong"', "ak-handguard-romanian-dong"), ("Schmeisser AK 7.62x39 60-round Magazine", "AK 7.62x39 Schmeisser 60-round Magazine", "schmeisser-ak-7.62x39-60-round-magazine")])
 def test_game_confirmed_renames_keep_public_ids(old_name, new_name, old_id):
     records = [{"name": new_name, "id": "new-id"}]
     publication.preserve_record_ids(records, [{"name": old_name, "id": old_id}])
     assert records[0]["id"] == old_id
+
+
+@pytest.mark.parametrize("name,expected", [("M700 MOD*X Handguard", "m700-modx-handguard"), ('AK Handguard "Romanian Dong"', "ak-handguard-romanian-dong"), ("Buran's Pantsir 2.0", "burans-pantsir-2.0"), ("5.56x45mm FMJ (M193)", "5.56x45mm-fmj-m193")])
+def test_item_ids_drop_quotes_brackets_and_asterisks(name, expected):
+    assert pipeline.make_item_id(name) == expected
 
 
 def test_liquid_capacity_is_not_multiplied_by_listing_hydration():

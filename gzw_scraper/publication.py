@@ -27,6 +27,12 @@ REVIEWED_RENAMES = {
     "Petrolatum": "White Petrolatum",
     "Sewing Set": "Sewing Kit",
     "5.56x45mm M193": "5.56x45mm FMJ (M193)",
+    "Tactical Muzzle Break": "Tactical Muzzle Brake",
+    "Firebrand's AK 5.45x39mm 30-Round Black Magazine": "Firebrand's AK 5.45×39mm 30-Round Black Magazine",
+    "Schmeisser AK 7.62x39 60-round Magazine": "AK 7.62x39 Schmeisser 60-round Magazine",
+    "M700 MODX Handguard": "M700 MOD*X Handguard",
+    "AK Handguard Romanian Dong": "AK Handguard \"Romanian Dong\"",
+    "AK Handguard Romanian Shark": "AK Handguard \"Romanian Shark\"",
     # Firearm category pages replaced the old Weapons pages (the old titles were deleted).
     "Beretta M9A1": "M9A1",
     "Colt Combat Commander": "Colt 1911 Commander",

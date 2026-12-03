@@ -53,6 +53,11 @@ RETIRED_DATASET_PREFIX: str = "gamedata_"
 SOURCE_REVISION_LOCK = threading.Lock()
 
 
+def make_item_id(name: str) -> str:
+    """Public item ID: lowercase, hyphenated, without quotes, brackets or asterisks."""
+    return re.sub(r"['\"()*]", "", name.lower().replace(" ", "-"))
+
+
 def _record_source_page(dataset_filename: str, page_title: str) -> None:
     """Record the MediaWiki revision that contributed to a dataset."""
     revision_id = network.PAGE_REVISIONS.get(page_title)
@@ -180,7 +185,7 @@ def scrape_page_record(page_title: str, dataset_name: str) -> Optional[Dict[str,
             info["caliber"] = caliber
     item: Dict[str, Any] = {
         "name": page_title,
-        "id": page_title.lower().replace(" ", "-").replace("'", "").replace("(", "").replace(")", ""),
+        "id": make_item_id(page_title),
     }
     for wiki_key, value in info.items():
         if wiki_key == "_image":
@@ -444,7 +449,7 @@ def scrape_listing_page(
         item_id = existing_item.get("id") if existing_item else None
         item: Dict[str, Any] = {
             "name": name,
-            "id": item_id or name.lower().replace(" ", "-").replace("'", ""),
+            "id": item_id or make_item_id(name),
         }
         meaningful_keys: Tuple[str, ...] = (
             "type", "category", "class", "rarity", "source",
