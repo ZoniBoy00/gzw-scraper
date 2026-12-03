@@ -1140,7 +1140,7 @@ def test_reorganized_categories_merge_into_existing_datasets(tmp_path, monkeypat
         records = storage.merge_items(records, [{"name": category, "id": category}])
     assert len(records) == 8
     singular = {
-        "Barrel": "barrels", "Container": "containers", "Firearm": "weapons", "Foregrip": "foregrips", "Handguard": "handguards",
+        "Barrel": "barrels", "Container": "containers", "Firearm": "weapons", "Foregrip": "foregrips", "Handguard": "handguards", "Magazine": "magazines", "Mount": "mounts", "Muzzle Device": "muzzle_devices", "Stock": "stocks", "Stock Adapter": "stock_adapters", "Suppressor": "suppressors", "Slide": "slides", "Tactical Device": "tactical_devices", "Scope": "scopes", "Colimator": "collimators", "Helmet Mount": "helmet_mounts",
         "Gas Block": "gas_blocks", "Headset": "headsets", "Pistol Grip": "pistol_grips", "Tactical Rig": "rigs",
     }
     for category, dataset in singular.items():
