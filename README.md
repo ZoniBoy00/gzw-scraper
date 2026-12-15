@@ -7,6 +7,8 @@
 
 **v5.0.0 — GZW Items as the item source.** The out-of-date game-file datasets (`gamedata_*`) and corrections are gone; gzwitems.com now supplies sell price, weight, grid size and price per grid cell over the wiki. **Breaking:** `gamedata_*` datasets are no longer published.
 
+> **Legacy fields that are gone (December 2026).** Some values from the retired game-file merge (`caliber` on magazines, `weapon_handling`, `size_change_*`, `magnification`) only survived through field preservation, which carries a field forward while at least half of the previous records have it. When `magazines` and other datasets grew after the singular wiki categories were merged in (`Magazine`, `Stock`, `Suppressor`, `Scope`, `Colimator` and others), that coverage fell below the threshold and the 15 December 2026 run dropped the fields. No source provides them, so a rescrape does not bring them back. See the "Optional record fields and retired legacy fields" section in `gzw-data/docs/API_CONTRACT.md` for the affected datasets.
+
 **v4.6.1 — rate-limit handling and single-source versioning.** HTTP 429 responses now honour `Retry-After`, the final failed attempt no longer waits needlessly, and the scraper version lives in one file (`gzw_scraper/_version.py`). No change to the generated data format.
 
 **v4.6.0 — numeric projections and reviewed data handoff.** Adds optional unit-bearing `numeric_values` without changing source fields, and routes scraper updates to `gzw-data` through a reviewable pull request. Failed or anomalous runs now produce a report artifact and attention alert for follow-up.
