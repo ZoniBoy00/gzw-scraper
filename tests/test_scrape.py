@@ -1199,3 +1199,14 @@ def test_extract_page_sections_does_not_repeat_nested_list_items():
         out = pipeline.parsing.extract_page_sections(soup, {"text": section})
         assert out["text"].endswith(expected)
         assert out["text"].count("Find a report") == 1
+
+
+def test_extract_page_sections_keeps_text_of_list_item_outside_a_list():
+    soup = bs4.BeautifulSoup(
+        '<div class="mw-parser-output"><h2>Guide</h2><div>'
+        "<li>Head to the housing area.<ul><li>Gallery caption</li></ul></li>"
+        "</div></div>",
+        "html.parser",
+    )
+    out = pipeline.parsing.extract_page_sections(soup, {"text": "Guide"})
+    assert out["text"] == "Head to the housing area. Gallery caption"

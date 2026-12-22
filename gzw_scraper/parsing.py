@@ -38,7 +38,7 @@ def _own_text(node: bs4.Tag) -> str:
     """Text of a content node, leaving nested list items to be collected on their own."""
     if node.name != "li" or not node.find(["ul", "ol"]):
         return node.get_text(" ", strip=True)
-    own = (s.strip() for s in node.strings if s.find_parent(["ul", "ol"]) is node.parent)
+    own = (s.strip() for s in node.strings if s.find_parent(["ul", "ol", "li"]) is node)
     return " ".join(s for s in own if s)
 
 
