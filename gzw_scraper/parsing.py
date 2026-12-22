@@ -34,6 +34,14 @@ def sanitize_value(value: str) -> str:
     return v.strip()
 
 
+def _own_text(node: bs4.Tag) -> str:
+    """Text of a content node, leaving nested list items to be collected on their own."""
+    if node.name != "li" or not node.find(["ul", "ol"]):
+        return node.get_text(" ", strip=True)
+    own = (s.strip() for s in node.strings if s.find_parent(["ul", "ol"]) is node.parent)
+    return " ".join(s for s in own if s)
+
+
 def extract_page_sections(
     soup: Optional[bs4.BeautifulSoup], fields: Dict[str, str]
 ) -> Dict[str, str]:
@@ -67,7 +75,7 @@ def extract_page_sections(
                 continue
             if node.name in {"td", "th"} and node.find(["p", "li"]):
                 continue
-            text = sanitize_value(node.get_text(" ", strip=True))
+            text = sanitize_value(_own_text(node))
             if text and text not in seen_parts:
                 parts.append(text)
                 seen_parts.add(text)
@@ -97,7 +105,7 @@ def extract_page_sections(
                 continue
             if node.name in {"td", "th"} and node.find(["p", "li"]):
                 continue
-            text = sanitize_value(node.get_text(" ", strip=True))
+            text = sanitize_value(_own_text(node))
             if text and text not in seen_parts:
                 parts.append(text)
                 seen_parts.add(text)

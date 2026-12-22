@@ -1185,3 +1185,17 @@ def test_weapon_fire_mode_and_caliber_come_from_wikitext_and_ammo_list(monkeypat
 ])
 def test_caliber_from_ammunition(ammunition, expected):
     assert pipeline.caliber_from_ammunition(ammunition) == expected
+
+
+def test_extract_page_sections_does_not_repeat_nested_list_items():
+    soup = bs4.BeautifulSoup(
+        '<div class="mw-parser-output"><h2>Objectives</h2><ul>'
+        "<li>Search the <a>office</a><ul><li>Find a report</li></ul></li>"
+        "<li>Get out</li></ul></div>",
+        "html.parser",
+    )
+    expected = "Search the office Find a report Get out"
+    for section in ("Objectives", "*"):
+        out = pipeline.parsing.extract_page_sections(soup, {"text": section})
+        assert out["text"].endswith(expected)
+        assert out["text"].count("Find a report") == 1
